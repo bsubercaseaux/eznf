@@ -2,6 +2,7 @@ from typing import List
 import time
 from subprocess import TimeoutExpired, check_output, CalledProcessError, STDOUT
 
+
 def to_numerical(clause, modeler, introduce_if_absent=False) -> List[int]:
     numerical_clause = []
     for slit in clause:
@@ -46,9 +47,7 @@ def system_call(command, timeout=None):
         return_code = e.returncode
     except TimeoutExpired:
         output = f"Command timed out after {timeout} seconds"
-        return_code = (
-            -1
-        )  # You can use any number that is not a valid return code for a success or normal failure
+        return_code = -1  # You can use any number that is not a valid return code for a success or normal failure
     return output, return_code
 
 
